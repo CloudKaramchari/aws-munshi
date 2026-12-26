@@ -1,0 +1,38 @@
+# docker compose up -d --build      then open http://localhost:8080
+# Settings are optional: copy .env.example to .env and change what you need.
+name: munshi-community
+
+services:
+  munshi:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      MONGODB_URI: ${MONGODB_URI:-mongodb://mongo:27017}
+    ports:
+      # This computer only. Before opening it to a network, read "Use it from other computers" in the README.
+      - "${MUNSHI_BIND:-127.0.0.1}:${MUNSHI_PORT:-8080}:8080"
+    volumes:
+      - munshi-data:/data   # the key that encrypts stored credentials: back it up together with the database
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # reach an AI model running on this computer (Ollama, LM Studio)
+
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  munshi-data:
+  mongo-data:

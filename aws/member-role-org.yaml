@@ -1,0 +1,134 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Munshi read-only scanning role for member accounts, when Munshi scans the
+  Organization through a dashboard connection to the management account.
+  The connection's identity in the management account (a role, or the IAM user
+  of an access-key connection) assumes this role in each member account. Deploy with a service-managed StackSet from the management account.
+
+Parameters:
+  ManagementAccountId:
+    Type: String
+    AllowedPattern: "^\\d{12}$"
+    Description: AWS Organizations management account ID.
+  ManagementPrincipal:
+    Type: String
+    Default: role/MunshiReadOnly
+    AllowedPattern: "^(role|user)/[\\w+=,.@/-]+$"
+    Description: >
+      The identity in the management account that the Munshi connection uses.
+      Role connection - role/MunshiReadOnly. Access-key connection - user/<iam-user-name>.
+  ExternalId:
+    Type: String
+    Default: ""
+    AllowedPattern: "^$|^.{16,}$"
+    NoEcho: true
+    Description: >
+      Your Munshi workspace External ID (Connections page). Required for a role connection.
+      Leave EMPTY for an access-key connection - Munshi sends no ExternalId with access keys.
+  RoleName:
+    Type: String
+    Default: MunshiReadOnly
+    Description: Must match "Member role" on the Munshi connection.
+
+Conditions:
+  HasExternalId: !Not [!Equals [!Ref ExternalId, ""]]
+
+Resources:
+  ScanRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Ref RoleName
+      Description: Read-only inventory, FinOps and security scanning for Munshi
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              AWS: !Sub arn:${AWS::Partition}:iam::${ManagementAccountId}:root
+            Action: sts:AssumeRole
+            Condition: !If
+              - HasExternalId
+              - StringEquals:
+                  sts:ExternalId: !Ref ExternalId
+                ArnEquals:
+                  aws:PrincipalArn: !Sub arn:${AWS::Partition}:iam::${ManagementAccountId}:${ManagementPrincipal}
+              - ArnEquals:
+                  aws:PrincipalArn: !Sub arn:${AWS::Partition}:iam::${ManagementAccountId}:${ManagementPrincipal}
+      ManagedPolicyArns:
+        # Metadata-only: SecurityAudit cannot read S3 objects, secrets or table data.
+        - !Sub arn:${AWS::Partition}:iam::aws:policy/SecurityAudit
+      Policies:
+        - PolicyName: MunshiExtras
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: Metrics
+                Effect: Allow
+                Action:
+                  - cloudwatch:GetMetricData
+                  - cloudwatch:GetMetricStatistics
+                  - cloudwatch:ListMetrics
+                Resource: "*"
+              - Sid: OwnBilling
+                # Months before the account joined the Organization are only in its own Cost Explorer.
+                Effect: Allow
+                Action: ce:GetCostAndUsage
+                Resource: "*"
+              - Sid: Inventory
+                Effect: Allow
+                Action:
+                  - iam:GenerateCredentialReport
+                  - iam:GetCredentialReport
+                  - ec2:DescribeRegions
+                  - ec2:GetEbsEncryptionByDefault
+                  - elasticloadbalancing:DescribeTargetHealth
+                  - eks:DescribeCluster
+                  - eks:ListClusters
+                  - lambda:ListTags
+                  - dynamodb:DescribeContinuousBackups
+                  - dynamodb:ListTagsOfResource
+                  - s3:GetBucketPolicyStatus
+                  - s3:GetAccountPublicAccessBlock
+                  - s3:GetLifecycleConfiguration
+                  - guardduty:GetDetector
+                  - guardduty:ListDetectors
+                  - compute-optimizer:Get*
+                  - ssm:DescribeInstanceInformation
+                  - ssm:DescribeInstancePatchStates
+                  - acm:ListCertificates
+                  - acm:DescribeCertificate
+                  - acm:ListTagsForCertificate
+                  - cloudfront:ListDistributions
+                  - cloudfront:ListTagsForResource
+                  - route53:ListHostedZones
+                  - route53:ListResourceRecordSets
+                Resource: "*"
+              - Sid: ApiGatewayListOnly
+                Effect: Allow
+                Action: apigateway:GET
+                Resource:
+                  - !Sub arn:${AWS::Partition}:apigateway:*::/restapis
+                  - !Sub arn:${AWS::Partition}:apigateway:*::/apis
+                  - !Sub arn:${AWS::Partition}:apigateway:*::/domainnames
+              - Sid: DenyApiKeyValues
+                Effect: Deny
+                Action: apigateway:GET
+                Resource:
+                  - !Sub arn:${AWS::Partition}:apigateway:*::/apikeys
+                  - !Sub arn:${AWS::Partition}:apigateway:*::/apikeys/*
+              - Sid: DenyDataAccess
+                Effect: Deny
+                Action:
+                  - s3:GetObject*
+                  - secretsmanager:GetSecretValue
+                  - ssm:GetParameter*
+                  - dynamodb:GetItem
+                  - dynamodb:Query
+                  - dynamodb:Scan
+                  - kms:Decrypt
+                Resource: "*"
+
+Outputs:
+  RoleArn:
+    Value: !GetAtt ScanRole.Arn
