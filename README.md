@@ -5,6 +5,8 @@
 A self-hosted dashboard for one organisation's AWS accounts: **inventory**, **costs**, **risks** and **IAM audits** in one place.
 It runs on your own computer or server, only reads from AWS, and keeps its data in your own MongoDB.
 
+![AWS Munshi overview page with sample data](docs/images/overview.png)
+
 | Module | What it gives you |
 |---|---|
 | **Inventory** | EC2, EBS, RDS, Lambda, EKS, S3, VPCs, load balancers, IAM and more, across accounts and regions. Search, tags, CSV export. |
@@ -17,6 +19,25 @@ It runs on your own computer or server, only reads from AWS, and keeps its data 
 | **Users and activity log** | Owner, admin and viewer roles, and a log of who did what in Munshi. |
 
 There is no sign-up: the first person creates the owner's login, and admins add everyone else.
+
+## Screenshots
+
+All screenshots show sample data.
+
+<table>
+  <tr>
+    <td width="50%"><a href="docs/images/finops.png"><img src="docs/images/finops.png" alt="FinOps page"></a><br><b>FinOps</b>: Cost by service, forecast, savings and anomalies</td>
+    <td width="50%"><a href="docs/images/risk.png"><img src="docs/images/risk.png" alt="Risk page"></a><br><b>Risk</b>: Security findings and a score for each account</td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="docs/images/iam-audits.png"><img src="docs/images/iam-audits.png" alt="IAM audits page"></a><br><b>IAM audits</b>: Review admin and privileged users, then close the audit</td>
+    <td width="50%"><a href="docs/images/identity.png"><img src="docs/images/identity.png" alt="Identity page"></a><br><b>Identity</b>: IAM users, MFA, access keys and root users</td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="docs/images/aws-activity.png"><img src="docs/images/aws-activity.png" alt="AWS activity page"></a><br><b>AWS activity</b>: Who changed what, from CloudTrail</td>
+    <td width="50%"><a href="docs/images/inventory.png"><img src="docs/images/inventory.png" alt="Inventory page"></a><br><b>Inventory</b>: Every resource across accounts and regions</td>
+  </tr>
+</table>
 
 ## Start with Docker
 
