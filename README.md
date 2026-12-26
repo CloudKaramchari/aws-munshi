@@ -89,3 +89,10 @@ cd frontend && npm ci && npm run dev                    # http://localhost:5173,
 
 A security or cost rule is a function with `@rule(...)` in `backend/munshi/rules/`; it appears in the dashboard by itself.
 To report a security problem, see [SECURITY.md](SECURITY.md).
+
+## License
+
+[Apache License 2.0](LICENSE). Copyright 2026 Cloud Karamchari.
+
+AWS Munshi is an independent project. It is not affiliated with, endorsed by or sponsored by Amazon Web Services. AWS is a trademark of
+Amazon.com, Inc. or its affiliates.
