@@ -1,4 +1,4 @@
-# Munshi
+# AWS Munshi
 
 > *Munshi* (मुंशी): the trusted record-keeper. Munshi keeps the books for your cloud.
 

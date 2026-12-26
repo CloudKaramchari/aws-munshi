@@ -1,6 +1,6 @@
 # docker compose up -d --build      then open http://localhost:8080
 # Settings are optional: copy .env.example to .env and change what you need.
-name: munshi-community
+name: aws-munshi
 
 services:
   munshi:

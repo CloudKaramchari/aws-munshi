@@ -100,7 +100,7 @@ def reset_password(email: str) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="munshi", description="Munshi: AWS inventory, costs and risks for your organisation")
+    parser = argparse.ArgumentParser(prog="munshi", description="AWS Munshi: inventory, costs and risks for your organisation")
     parser.add_argument("command", nargs="?", choices=["run", "reset-password"], default="run")
     parser.add_argument("email", nargs="?")
     parser.add_argument("--host", default="127.0.0.1", help="address to listen on (default: this computer only)")

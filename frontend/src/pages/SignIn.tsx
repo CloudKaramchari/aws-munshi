@@ -79,7 +79,7 @@ function Setup() {
   const { confirm, ...body } = f;
   const form = useTokenForm("/auth/setup", () => body, () => (f.password === confirm ? null : "The passwords don't match"));
   return (
-    <AuthPage title="Set up Munshi" sub="Create the first login. You are the owner, and add everyone else afterwards.">
+    <AuthPage title="Set up AWS Munshi" sub="Create the first login. You are the owner, and add everyone else afterwards.">
       <form onSubmit={form.submit} style={{ display: "grid", gap: 12 }}>
         <label style={label}>Setup code<input className="mono" autoComplete="off" required autoFocus value={f.code} onChange={set("code")} />
           <span className="muted">Printed where Munshi started. With Docker: <span className="mono">docker compose logs munshi</span></span></label>

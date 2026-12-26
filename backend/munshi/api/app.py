@@ -1905,7 +1905,7 @@ def clear_demo(user: User = Depends(require_admin)):
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="Munshi API", version=__version__, docs_url="/api/docs", openapi_url="/api/openapi.json")
+    app = FastAPI(title="AWS Munshi API", version=__version__, docs_url="/api/docs", openapi_url="/api/openapi.json")
     from .signin import router as signin_router
 
     app.include_router(signin_router)
