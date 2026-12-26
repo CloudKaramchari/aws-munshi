@@ -23,13 +23,18 @@ There is no sign-up: the first person creates the owner's login, and admins add 
 You need Docker with Compose 2.24 or newer.
 
 ```sh
-docker compose up -d --build
+mkdir aws-munshi && cd aws-munshi
+curl -fsSLO https://raw.githubusercontent.com/CloudKaramchari/aws-munshi/main/docker-compose.yml
+docker compose up -d
 docker compose logs munshi        # shows the setup code
 ```
 
 Open <http://localhost:8080>, enter the setup code, and create the owner's login. Then add your AWS account under **Connections**.
 
-Update: `git pull && docker compose up -d --build`. Stop: `docker compose down` (your data stays; adding `-v` deletes it).
+The image is [`cloudkaramchari/aws-munshi`](https://hub.docker.com/r/cloudkaramchari/aws-munshi), for Intel/AMD and ARM. To build it from the source instead,
+clone this repository and run `docker compose up -d --build`.
+
+Update: `docker compose pull && docker compose up -d`. Stop: `docker compose down` (your data stays; adding `-v` deletes it).
 
 ## Start without Docker
 
