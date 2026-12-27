@@ -12,3 +12,6 @@ frontend/dist/
 !.env.example
 *.env
 *.tsbuildinfo
+
+# Cloudflare
+.wrangler/
