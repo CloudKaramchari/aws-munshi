@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS Munshi: open source AWS inventory, cost and risk dashboard</title>
+<meta name="description" content="Open source, self-hosted dashboard for your AWS accounts: inventory, costs, risks and IAM audits in one place. Read-only, and your data stays with you.">
+<link rel="canonical" href="https://munshi.cloudkaramchari.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0d1016">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://munshi.cloudkaramchari.com/">
+<meta property="og:title" content="AWS Munshi by Cloud Karamchari">
+<meta property="og:description" content="Open source, self-hosted dashboard for your AWS accounts: inventory, costs, risks and IAM audits in one place. Read-only, and your data stays with you.">
+<meta property="og:image" content="https://munshi.cloudkaramchari.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="/"><img src="/favicon.svg" width="28" height="28" alt=""><span>AWS Munshi</span></a>
+<nav aria-label="Main"><a href="#features">Features</a><a href="#access">Access</a><a href="#install">Install</a><a href="https://github.com/CloudKaramchari/aws-munshi#readme">Docs</a></nav>
+<a class="btn small" href="https://github.com/CloudKaramchari/aws-munshi"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+</div></header>
+<main id="main">
+<section class="hero wrap">
+<h1>Know what’s running in your AWS accounts.</h1>
+<p class="lead">AWS Munshi puts inventory, costs, risks and IAM audits in one dashboard. It’s open source, runs on your own machine and only reads from AWS.</p>
+<div class="cta"><a class="btn" href="https://github.com/CloudKaramchari/aws-munshi"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub</a><a class="btn ghost" href="#install">Install</a></div>
+<div class="shot"><img src="/img/overview-2100.webp" srcset="/img/overview-1050.webp 1050w, /img/overview-2100.webp 2100w" sizes="(max-width: 1200px) 94vw, 1130px" width="2100" height="1313" alt="AWS Munshi overview: spend this month, forecast, savings, risk score and daily spend by service, with sample data" fetchpriority="high"></div>
+</section>
+<section class="wrap name">
+<p class="hindi" lang="hi">मुंशी</p>
+<div><h2>A munshi keeps the books.</h2>
+<p>In South Asia, the munshi is the trusted record-keeper who knows what you own, what you spent and who holds the keys. This one does it for your cloud.</p></div>
+</section>
+<section class="wrap" id="features">
+<h2>One place for the whole account.</h2>
+<p class="lead">Or for all of them. Connect a single AWS account or an entire AWS Organization.</p>
+<div class="tabs" data-tabs><div role="tablist" aria-label="Features"><button role="tab" id="t-inventory" aria-controls="p-inventory" aria-selected="true">Inventory</button><button role="tab" id="t-finops" aria-controls="p-finops" aria-selected="false" tabindex=-1>FinOps</button><button role="tab" id="t-risk" aria-controls="p-risk" aria-selected="false" tabindex=-1>Risk</button><button role="tab" id="t-identity" aria-controls="p-identity" aria-selected="false" tabindex=-1>Identity</button><button role="tab" id="t-iam-audits" aria-controls="p-iam-audits" aria-selected="false" tabindex=-1>IAM audits</button><button role="tab" id="t-aws-activity" aria-controls="p-aws-activity" aria-selected="false" tabindex=-1>AWS activity</button></div><div role="tabpanel" id="p-inventory" aria-labelledby="t-inventory"><p class="cap">Every resource across accounts and regions: EC2, EBS, RDS, Lambda, EKS, S3, VPCs, load balancers, IAM and more. Search it, filter by tag, export to CSV.</p><div class="shot"><img src="/img/inventory-2100.webp" srcset="/img/inventory-1050.webp 1050w, /img/inventory-2100.webp 2100w" sizes="(max-width: 1200px) 94vw, 1130px" width="2100" height="1313" alt="Inventory page in AWS Munshi, with sample data" loading=lazy></div></div><div role="tabpanel" id="p-finops" aria-labelledby="t-finops" hidden><p class="cap">Daily and monthly cost by account and service, with a forecast, cost anomalies and a savings list. Export to Excel.</p><div class="shot"><img src="/img/finops-2100.webp" srcset="/img/finops-1050.webp 1050w, /img/finops-2100.webp 2100w" sizes="(max-width: 1200px) 94vw, 1130px" width="2100" height="1313" alt="FinOps page in AWS Munshi, with sample data" loading=lazy></div></div><div role="tabpanel" id="p-risk" aria-labelledby="t-risk" hidden><p class="cap">Security findings, each with its fix. If you accept a risk, you record a reason and an end date.</p><div class="shot"><img src="/img/risk-2100.webp" srcset="/img/risk-1050.webp 1050w, /img/risk-2100.webp 2100w" sizes="(max-width: 1200px) 94vw, 1130px" width="2100" height="1313" alt="Risk page in AWS Munshi, with sample data" loading=lazy></div></div><div role="tabpanel" id="p-identity" aria-labelledby="t-identity" hidden><p class="cap">IAM users, access keys, MFA, roles and who can assume them, plus IAM Identity Center access.</p><div class="shot"><img src="/img/identity-2100.webp" srcset="/img/identity-1050.webp 1050w, /img/identity-2100.webp 2100w" sizes="(max-width: 1200px) 94vw, 1130px" width="2100" height="1313" alt="Identity page in AWS Munshi, with sample data" loading=lazy></div></div><div role="tabpanel" id="p-iam-audits" aria-labelledby="t-iam-audits" hidden><p class="cap">Scheduled reviews of admin, privileged and normal users, with reminders until someone closes the audit.</p><div class="shot"><img src="/img/iam-audits-2100.webp" srcset="/img/iam-audits-1050.webp 1050w, /img/iam-audits-2100.webp 2100w" sizes="(max-width: 1200px) 94vw, 1130px" width="2100" height="1313" alt="IAM audits page in AWS Munshi, with sample data" loading=lazy></div></div><div role="tabpanel" id="p-aws-activity" aria-labelledby="t-aws-activity" hidden><p class="cap">Changes and sign-ins from CloudTrail, so you can see who changed what.</p><div class="shot"><img src="/img/aws-activity-2100.webp" srcset="/img/aws-activity-1050.webp 1050w, /img/aws-activity-2100.webp 2100w" sizes="(max-width: 1200px) 94vw, 1130px" width="2100" height="1313" alt="AWS activity page in AWS Munshi, with sample data" loading=lazy></div></div></div>
+</section>
+<section class="wrap" id="access">
+<h2>It holds your AWS data. So you hold it.</h2>
+<dl class="ledger">
+<div><dt>Reads only</dt><dd>Works with the AWS managed policies <code>SecurityAudit</code> and <code>ViewOnlyAccess</code>, plus read access to costs. A permission check shows what it can and can’t read.</dd></div>
+<div><dt>Runs on your side</dt><dd>One container and a MongoDB, on your computer or server. By default it listens on that computer only.</dd></div>
+<div><dt>Encrypts credentials</dt><dd>AWS keys, AI keys and the mail password are encrypted with a key kept in your own data folder. You can use an IAM role and store no AWS key at all.</dd></div>
+<div><dt>AI is optional</dt><dd>Chat is off by default. Turn it on with your own Claude, ChatGPT or Gemini key, or a local model through Ollama.</dd></div>
+<div><dt>Rules you can read</dt><dd>53 security, cost and governance rules, written as plain Python functions. Add your own and it appears in the dashboard.</dd></div>
+</dl>
+</section>
+<section class="wrap" id="install">
+<h2>Start it with Docker.</h2>
+<p class="lead">Or look around with sample data first.</p>
+<div class="tabs" data-tabs><div role="tablist" aria-label="Ways to install"><button role="tab" id="t-docker" aria-controls="p-docker" aria-selected="true">Docker</button><button role="tab" id="t-demo" aria-controls="p-demo" aria-selected="false" tabindex=-1>Sample data</button><button role="tab" id="t-source" aria-controls="p-source" aria-selected="false" tabindex=-1>From source</button></div><div role="tabpanel" id="p-docker" aria-labelledby="t-docker"><div class="code"><pre tabindex="0"><code>mkdir aws-munshi &amp;&amp; cd aws-munshi
+curl -fsSLO https://raw.githubusercontent.com/CloudKaramchari/aws-munshi/main/docker-compose.yml
+docker compose up -d
+docker compose logs munshi   # shows the setup code</code></pre><button class="copy" type="button">Copy</button></div><p class="note">Open localhost:8080, enter the setup code and create the owner’s login. Needs Docker with Compose 2.24 or newer.</p></div><div role="tabpanel" id="p-demo" aria-labelledby="t-demo" hidden><div class="code"><pre tabindex="0"><code>docker run --rm -p 127.0.0.1:8080:8080 cloudkaramchari/aws-munshi \
+  python -m munshi.server --host 0.0.0.0 --demo</code></pre><button class="copy" type="button">Copy</button></div><p class="note">Open localhost:8080 and sign in with the demo login printed in the terminal. No AWS account or database needed.</p></div><div role="tabpanel" id="p-source" aria-labelledby="t-source" hidden><div class="code"><pre tabindex="0"><code>git clone https://github.com/CloudKaramchari/aws-munshi.git
+cd aws-munshi
+MONGODB_URI="mongodb://localhost:27017" ./start.sh</code></pre><button class="copy" type="button">Copy</button></div><p class="note">For macOS or Linux, with Python 3.10+, Node.js 20+ and a MongoDB. The setup code appears in the terminal.</p></div></div>
+<p class="note">Munshi is free. AWS charges $0.01 for each Cost Explorer request, and Munshi makes a few per account every day.</p>
+</section>
+<section class="wrap end">
+<h2>Free, and yours to change.</h2>
+<p class="lead">AWS Munshi is released under the Apache License 2.0. Read the code, run it, or send an improvement.</p>
+<div class="cta"><a class="btn" href="https://github.com/CloudKaramchari/aws-munshi"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub</a><a class="btn ghost" href="https://github.com/CloudKaramchari/aws-munshi/archive/refs/heads/main.zip">Download ZIP</a><a class="btn ghost" href="https://hub.docker.com/r/cloudkaramchari/aws-munshi">Docker Hub</a></div>
+</section>
+</main>
+<footer class="wrap">
+<div class="foot"><span>© 2026 <a href="https://cloudkaramchari.com">Cloud Karamchari</a></span><nav aria-label="Footer"><a href="https://github.com/CloudKaramchari/aws-munshi#readme">Docs</a><a href="https://github.com/CloudKaramchari/aws-munshi/issues">Issues</a><a href="https://github.com/CloudKaramchari/aws-munshi/blob/main/SECURITY.md">Security</a><a href="https://github.com/CloudKaramchari/aws-munshi/blob/main/LICENSE">License</a></nav></div>
+<p>AWS Munshi is an independent project. It is not affiliated with, endorsed by or sponsored by Amazon Web Services. AWS is a trademark of Amazon.com, Inc. or its affiliates. Screenshots show sample data.</p>
+</footer>
+</body>
+</html>
